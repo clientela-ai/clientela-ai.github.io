@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>كليانتيلا | منصة تقسيم الزبائن بالذكاء الاصطناعي</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f3f8f7;--deep:#0c3b3a;--deep2:#082a29;--ink:#10201f;--mut:#566b69;--bd:#d3e2df;--co:#ff6b57;--mint:#7de0c4;--s:#fff;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.8 "Cairo",Tahoma,"Segoe UI",system-ui,sans-serif}
+.w{max-width:860px;margin:0 auto;padding:0 18px}
+.ban{background:var(--deep2);color:#e9f5f2;text-align:center;padding:10px 14px;font-size:.92rem;line-height:1.9}
+.ban b{color:var(--co);font-weight:600}
+header{position:sticky;top:0;z-index:5;background:var(--s);border-bottom:1px solid var(--bd)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.5rem;color:var(--deep);text-decoration:none}
+.pill{background:var(--deep);color:#fff;text-decoration:none;border-radius:999px;padding:8px 20px;font-weight:600}
+.hero{background:var(--deep);background-image:radial-gradient(circle,rgba(255,107,87,.35) 3px,transparent 4px),radial-gradient(circle,rgba(125,224,196,.3) 3px,transparent 4px);background-size:48px 48px;background-position:0 0,24px 24px;color:#fff;padding:56px 0 60px}
+.hero h1{font-size:clamp(2.6rem,12vw,4.2rem);line-height:1.15;margin:0 0 14px;font-weight:800}
+.hero p{margin:0 0 26px;max-width:34em;font-size:1.15rem;color:#d7ece7}
+.bt{display:flex;flex-wrap:wrap;gap:12px}
+.btn{font:inherit;font-weight:600;background:var(--co);color:var(--ink);border:2px solid var(--co);border-radius:10px;padding:10px 24px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.o{background:transparent;color:inherit;border-color:currentColor}
+.btn.d{background:transparent;color:var(--ink);border-color:var(--bd)}
+.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.sec{padding:52px 0 8px}
+h2{font-size:clamp(1.7rem,6vw,2.3rem);line-height:1.3;margin:0 0 22px;font-weight:800;color:var(--deep)}
+.st{border-inline-start:5px solid var(--co);padding:2px 18px;margin-bottom:22px}
+.st h3{margin:0;font-size:1.15rem;font-weight:800}
+.st h3 span{color:#0f8f7b;margin-inline-start:6px}
+.st p{margin:0;color:var(--mut)}
+.pn{background:var(--s);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:18px}
+.pn h3{margin:0 0 2px;font-size:1.1rem;font-weight:800}
+.sub{margin:0 0 14px;color:var(--mut);font-size:.9rem}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-bottom:12px}
+.ctl .k{display:flex;align-items:center;gap:10px;font-weight:600}
+.ctl .k b{min-width:1.2em;direction:ltr}
+input[type=range]{accent-color:var(--deep);width:150px}
+.fr{border:1px solid var(--bd);border-radius:10px;padding:8px}
+canvas{width:100%;height:340px;display:block}
+.hint{margin:10px 0 0;color:var(--mut);font-size:.85rem}
+.band{display:grid;grid-template-columns:1.5fr 1fr 1fr;align-items:end}
+.band>div{padding:2px 14px;border-inline-start:1px solid var(--bd)}
+.band>div:first-child{border:0;padding-inline-start:0}
+.band b{display:block;font-size:1.7rem;line-height:1.3;font-weight:800;direction:ltr;text-align:right}
+.band .big b{font-size:clamp(2.6rem,11vw,3.6rem);color:var(--deep)}
+.band span{color:var(--mut);font-size:.85rem}
+.g{margin-top:20px;direction:ltr}
+.gw{position:relative}
+.gt{display:flex;height:9px;border-radius:5px;overflow:hidden}
+.gt i{display:block}
+.gt i:nth-child(1){width:25%;background:#f2b3a9}.gt i:nth-child(2){width:25%;background:#f0d58d}.gt i:nth-child(3){width:50%;background:#7fcfb0}
+.mk{position:absolute;top:-5px;left:0;width:4px;height:19px;background:var(--ink);border-radius:2px;transform:translateX(-50%);transition:left .3s}
+.gl{display:flex;margin-top:8px;font-size:.8rem;color:var(--mut);direction:rtl}
+.gl span:nth-child(1){width:25%}.gl span:nth-child(2){width:25%}.gl span:nth-child(3){width:50%}
+#note{margin:14px 0 0;font-weight:600}
+.bar{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:.92rem}
+.bar span{min-width:34px;direction:ltr;color:var(--mut)}
+.bar i{display:block;height:12px;background:var(--bd);border-radius:6px}
+.bar.best i{background:var(--co)}
+.bar em{font-style:normal;min-width:48px;direction:ltr;text-align:right}
+.sc{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:540px}
+th{font-weight:600;color:var(--mut);font-size:.85rem}
+th,td{padding:9px 8px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-left:8px}
+.el{border-top:6px solid #2f9a87;padding:12px 0 22px}
+.el h3{margin:0;font-size:1.2rem;font-weight:800}
+.el p{margin:0;color:var(--mut)}
+footer{background:var(--deep2);color:#d7ece7;margin-top:52px;padding:44px 0 36px}
+footer .logo{color:var(--co)}
+footer h3{color:var(--co);font-size:1.3rem;margin:26px 0 8px;font-weight:800}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 28px;margin:0}
+dt{color:#9fc4bd}dd{margin:0}dd b{color:var(--co);font-weight:600}
+@media(max-width:480px){.band>div{padding-inline:10px}input[type=range]{width:120px}}
+</style>
+</head>
+<body>
+<div class="ban">مشروع منصة إلكترونية، إعداد الطالبة: <b>جرو سعاد</b>، الفوج: <b>الرابع</b>، السنة الثانية، قسم علوم التسيير</div>
+<header><div class="w hd">
+<a class="logo" href="#top"><svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="#0c3b3a"/><circle cx="15" cy="16" r="5" fill="#ff6b57"/><circle cx="29" cy="15" r="4" fill="#7de0c4"/><circle cx="22" cy="29" r="6" fill="#f3f8f7"/></svg>كليانتيلا</a>
+<a class="pill" href="#app">جرّب التطبيق</a>
+</div></header>
+
+<section class="hero" id="top"><div class="w">
+<h1>كليانتيلا</h1>
+<p>منصة تستعمل الذكاء الاصطناعي لتقسيم زبائن المؤسسة إلى شرائح متجانسة، فتعرف من هم زبائنك الأوفياء ومن يحتاج إلى عرض خاص.</p>
+<div class="bt"><a class="btn" href="#app">جرّب التطبيق</a><a class="btn o" href="#how">كيف تعمل المنصة</a></div>
+</div></section>
+
+<main class="w">
+<section class="sec" id="how">
+<h2>كيف تعمل المنصة</h2>
+<div class="st"><h3><span>١.</span>ندخل بيانات الزبائن</h3><p>الإنفاق السنوي وعدد مرات الشراء لكل زبون، من بيانات تجريبية أو من ملف CSV.</p></div>
+<div class="st"><h3><span>٢.</span>نوحّد المقاييس</h3><p>تُطبَّع القيم حتى لا يطغى الإنفاق على عدد مرات الشراء.</p></div>
+<div class="st"><h3><span>٣.</span>تجمّع الخوارزمية الزبائن</h3><p>يضع K-Means كل زبون في أقرب شريحة، ويعيد حساب مراكز الشرائح حتى تستقر.</p></div>
+<div class="st"><h3><span>٤.</span>نقيس الجودة ونقرأ الشرائح</h3><p>يحكم معامل Silhouette على وضوح التقسيم، ويقترح الجدول إجراء تسويقياً لكل شريحة.</p></div>
+</section>
+
+<section class="sec" id="app">
+<h2>التطبيق</h2>
+<div class="pn">
+<h3>توزيع الزبائن</h3>
+<p class="sub">كل نقطة زبون، ولون النقطة شريحته، والدوائر الكبيرة مراكز الشرائح.</p>
+<div class="ctl">
+<label class="k">عدد الشرائح <input type="range" id="k" min="2" max="8" value="4"><b id="ko">4</b></label>
+<button class="btn" id="g">بيانات جديدة</button>
+<label class="btn d">رفع ملف CSV<input type="file" id="f" accept=".csv,.txt" hidden></label>
+</div>
+<div class="fr"><canvas id="cv" role="img" aria-label="مخطط انتشار الزبائن ملونا بحسب الشريحة"></canvas></div>
+<p class="hint">ملف CSV بعمودين: الإنفاق السنوي ثم عدد مرات الشراء، مع أو بدون سطر عناوين.</p>
+</div>
+
+<div class="pn">
+<h3>جودة التقسيم</h3>
+<p class="sub">معامل Silhouette بين −1 و1، وكلما اقترب من 1 كانت الشرائح أوضح.</p>
+<div class="band">
+<div class="big"><b id="m1">–</b><span>Silhouette</span></div>
+<div><b id="m2">–</b><span>التباين الداخلي</span></div>
+<div><b id="m3">–</b><span>k الأمثل</span></div>
+</div>
+<div class="g"><div class="gw"><div class="gt"><i></i><i></i><i></i></div><div class="mk" id="mk"></div></div>
+<div class="gl"><span>ضعيفة</span><span>مقبولة</span><span>قوية</span></div></div>
+<p id="note"></p>
+</div>
+
+<div class="pn">
+<h3>اختيار k الأمثل</h3>
+<p class="sub">قيمة Silhouette لكل عدد من الشرائح، والأعلى هو الأفضل.</p>
+<div id="bars"></div>
+</div>
+
+<div class="pn">
+<h3>خصائص الشرائح</h3>
+<p class="sub">متوسط الإنفاق بالألف دج، ومتوسط مرات الشراء في السنة.</p>
+<div class="sc"><table id="t"></table></div>
+</div>
+</section>
+
+<section class="sec">
+<h2>عناصر المشروع</h2>
+<div class="el"><h3>الإشكالية</h3><p>إلى أي مدى تسمح خوارزمية K-Means بتقسيم زبائن المؤسسة إلى شرائح متجانسة قابلة للاستهداف التسويقي؟</p></div>
+<div class="el"><h3>المدخلات</h3><p>الإنفاق السنوي وعدد مرات الشراء لكل زبون.</p></div>
+<div class="el"><h3>الخوارزمية</h3><p>K-Means مع اختيار المراكز الأولى بطريقة K-Means++.</p></div>
+<div class="el"><h3>مؤشر القياس</h3><p>معامل Silhouette، ويُقارَن بين القيم المختلفة لـ k لاختيار الأفضل.</p></div>
+</section>
+</main>
+
+<footer><div class="w">
+<div class="logo">كليانتيلا</div>
+<p>منصة تطبيقية لتقسيم الزبائن بالذكاء الاصطناعي.</p>
+<h3>بيانات الطالبة</h3>
+<dl>
+<dt>الاسم واللقب</dt><dd><b>جرو سعاد</b></dd>
+<dt>الفوج</dt><dd><b>الرابع</b></dd>
+<dt>القسم</dt><dd>علوم التسيير، السنة الثانية</dd>
+<dt>المقياس</dt><dd>الذكاء الاصطناعي</dd>
+<dt>الأستاذ</dt><dd><b>مرزوق فاتح</b></dd>
+</dl>
+</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const COL=['#0b6e63','#d97706','#7c3aed','#dc2626','#2563eb','#65a30d','#db2777','#0891b2'];
+const NAMES=[['شريحة VIP','مكافآت حصرية وخدمة مخصصة'],['زبائن أوفياء','برنامج نقاط وعروض الترقية'],['زبائن متوسطون','عروض لرفع قيمة السلة'],['زبائن عرضيون','حملات لزيادة تكرار الشراء'],['زبائن ضعفاء النشاط','عروض تنشيط محدودة التكلفة'],['زبائن شبه خاملين','رسائل استرجاع منخفضة الكلفة'],['زبائن خاملون','عرض استرجاع واحد ثم إيقاف'],['زبائن جدد','ترحيب ومتابعة أول شراء']];
+function rnd(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const gauss=r=>Math.sqrt(-2*Math.log(1-r()))*Math.cos(2*Math.PI*r());
+let data=[],Z=[],SC={};
+function gen(seed){const r=rnd(seed),C=[[20,4,6,1.5,60],[55,10,10,2.5,55],[120,22,20,4,30],[45,28,9,4,45]];data=[];
+C.forEach(c=>{for(let i=0;i<c[4];i++)data.push([Math.max(2,c[0]+gauss(r)*c[2]),Math.max(1,Math.round(c[1]+gauss(r)*c[3]))])})}
+function norm(X){const m=[0,1].map(j=>X.reduce((a,x)=>a+x[j],0)/X.length),s=[0,1].map(j=>Math.sqrt(X.reduce((a,x)=>a+(x[j]-m[j])**2,0)/X.length)||1);return X.map(x=>[(x[0]-m[0])/s[0],(x[1]-m[1])/s[1]])}
+const d2=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2;
+function km(Z,k,seed){const r=rnd(seed);let C=[Z[Math.floor(r()*Z.length)]];
+while(C.length<k){const D=Z.map(z=>Math.min(...C.map(c=>d2(z,c))));let t=D.reduce((a,b)=>a+b,0)*r(),i=0;for(;i<D.length-1&&(t-=D[i])>0;i++);C.push(Z[i])}
+const L=new Array(Z.length).fill(-1);
+for(let it=0;it<100;it++){let ch=false;
+Z.forEach((z,i)=>{let b=0,bd=1e9;C.forEach((c,j)=>{const d=d2(z,c);if(d<bd){bd=d;b=j}});if(L[i]!==b){L[i]=b;ch=true}});
+C=C.map((c,j)=>{const m=Z.filter((_,i)=>L[i]===j);return m.length?[m.reduce((a,x)=>a+x[0],0)/m.length,m.reduce((a,x)=>a+x[1],0)/m.length]:c});
+if(!ch)break}
+return{L,C,I:Z.reduce((a,z,i)=>a+d2(z,C[L[i]]),0)}}
+function best(k){let b;for(let s=1;s<=6;s++){const m=km(Z,k,s);if(!b||m.I<b.I)b=m}return b}
+function sil(L,k){let tot=0;Z.forEach((z,i)=>{const sum=new Array(k).fill(0),cnt=new Array(k).fill(0);
+Z.forEach((y,j)=>{if(i!==j){sum[L[j]]+=Math.sqrt(d2(z,y));cnt[L[j]]++}});
+const a=cnt[L[i]]?sum[L[i]]/cnt[L[i]]:0;let b=1e9;
+for(let c=0;c<k;c++)if(c!==L[i]&&cnt[c])b=Math.min(b,sum[c]/cnt[c]);
+tot+=cnt[L[i]]?(b-a)/Math.max(a,b):0});return tot/Z.length}
+function prep(){Z=norm(data);SC={};for(let k=2;k<=8;k++)SC[k]=sil(best(k).L,k);
+const ks=Object.keys(SC),bk=+ks.reduce((a,b)=>SC[b]>SC[a]?b:a);
+$('m3').textContent=bk;
+$('bars').innerHTML=ks.map(k=>`<div class="bar${+k===bk?' best':''}"><span>k=${k}</span><i style="width:${Math.max(2,SC[k]*100)}%"></i><em>${SC[k].toFixed(3)}</em></div>`).join('');
+$('k').value=bk;run()}
+function run(){const k=+$('k').value;$('ko').textContent=k;
+const m=best(k),s=sil(m.L,k);
+$('m1').textContent=s.toFixed(3);$('mk').style.left=Math.min(100,Math.max(0,s*100))+'%';$('m2').textContent=m.I.toFixed(1);
+$('note').textContent=s>0.5?'جودة التقسيم قوية: الشرائح متباعدة ومتماسكة.':s>0.25?'جودة التقسيم مقبولة: توجد بعض التداخلات بين الشرائح.':'جودة التقسيم ضعيفة: جرب عددا آخر من الشرائح.';
+const G=[];for(let j=0;j<k;j++){const idx=[];m.L.forEach((l,i)=>l===j&&idx.push(i));
+const n=idx.length||1,sp=idx.reduce((a,i)=>a+data[i][0],0),fr=idx.reduce((a,i)=>a+data[i][1],0);
+G.push({j,n:idx.length,sp:sp/n,fr:fr/n,tot:sp})}
+const all=G.reduce((a,g)=>a+g.tot,0)||1;
+const rk=[...G].sort((a,b)=>b.sp*b.fr-a.sp*a.fr);rk.forEach((g,i)=>g.nm=NAMES[Math.min(i,7)]);
+$('t').innerHTML='<tr><th>الشريحة</th><th>العدد</th><th>متوسط الإنفاق</th><th>متوسط التكرار</th><th>حصة الإيرادات</th><th>إجراء مقترح</th></tr>'+
+rk.map(g=>`<tr><td><span class="dot" style="background:${COL[g.j]}"></span>${g.nm[0]}</td><td>${g.n}</td><td>${g.sp.toFixed(1)}</td><td>${g.fr.toFixed(1)}</td><td>${(g.tot/all*100).toFixed(1)}%</td><td>${g.nm[1]}</td></tr>`).join('');
+draw(m.L,G)}
+function draw(L,G){const cv=$('cv'),dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=340;cv.width=W*dpr;cv.height=H*dpr;
+const x=cv.getContext('2d');x.scale(dpr,dpr);const cs=getComputedStyle(document.documentElement),fg=cs.getPropertyValue('--mut'),bd=cs.getPropertyValue('--bd');
+const P=44,xs=data.map(d=>d[0]),ys=data.map(d=>d[1]),x0=0,x1=Math.max(...xs)*1.05,y0=0,y1=Math.max(...ys)*1.08;
+const X=v=>P+(v-x0)/(x1-x0)*(W-P-8),Y=v=>H-P+4-(v-y0)/(y1-y0)*(H-P-8);
+x.strokeStyle=bd;x.fillStyle=fg;x.font='11px sans-serif';x.lineWidth=1;
+for(let i=0;i<=4;i++){const vx=x0+(x1-x0)*i/4,vy=y0+(y1-y0)*i/4;
+x.beginPath();x.moveTo(X(vx),Y(y0));x.lineTo(X(vx),Y(y1));x.moveTo(X(x0),Y(vy));x.lineTo(X(x1),Y(vy));x.stroke();
+x.textAlign='center';x.fillText(Math.round(vx),X(vx),H-14);x.textAlign='right';x.fillText(Math.round(vy),P-6,Y(vy)+4)}
+x.fillStyle=fg;x.textAlign='center';x.font='12px sans-serif';x.fillText('الإنفاق السنوي (ألف دج)',W/2,H-2);x.save();x.translate(11,H/2);x.rotate(-Math.PI/2);x.fillText('مرات الشراء في السنة',0,0);x.restore();
+data.forEach((d,i)=>{x.fillStyle=COL[L[i]];x.globalAlpha=.8;x.beginPath();x.arc(X(d[0]),Y(d[1]),4.2,0,7);x.fill()});
+x.globalAlpha=1;G.forEach(g=>{if(!g.n)return;x.fillStyle=COL[g.j];x.strokeStyle='#fff';x.lineWidth=2.5;x.beginPath();x.arc(X(g.sp),Y(g.fr),9,0,7);x.fill();x.stroke()})}
+function csv(t){const rows=t.split(/\r?\n/).map(l=>l.split(/[,;\t]/).map(v=>parseFloat(v.replace(',','.')))).filter(r=>r.length>=2&&isFinite(r[0])&&isFinite(r[1]));
+if(rows.length<10){$('note').textContent='الملف يحتاج إلى 10 صفوف رقمية على الأقل في عمودين.';return}
+data=rows.map(r=>[r[0],r[1]]);prep()}
+$('k').oninput=run;$('g').onclick=()=>{gen(Date.now()%100000);prep()};
+$('f').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(csv)};
+addEventListener('resize',run);
+gen(42);prep();
+</script>
+</body>
+</html>
