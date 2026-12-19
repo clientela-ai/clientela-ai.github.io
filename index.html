@@ -15,15 +15,16 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.8 "Cairo",Ta
 .ban b{color:var(--co);font-weight:600}
 header{position:sticky;top:0;z-index:5;background:var(--s);border-bottom:1px solid var(--bd)}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.5rem;color:var(--deep);text-decoration:none}
-.pill{background:var(--deep);color:#fff;text-decoration:none;border-radius:999px;padding:8px 20px;font-weight:600}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.4rem;color:var(--deep);text-decoration:none}
+.pill{background:var(--deep);color:#fff;text-decoration:none;border-radius:999px;padding:7px 18px;font-weight:600;font-size:.92rem;white-space:nowrap}
 .hero{background:var(--deep);background-image:radial-gradient(circle,rgba(255,107,87,.35) 3px,transparent 4px),radial-gradient(circle,rgba(125,224,196,.3) 3px,transparent 4px);background-size:48px 48px;background-position:0 0,24px 24px;color:#fff;padding:56px 0 60px}
 .hero h1{font-size:clamp(2.6rem,12vw,4.2rem);line-height:1.15;margin:0 0 14px;font-weight:800}
 .hero p{margin:0 0 26px;max-width:34em;font-size:1.15rem;color:#d7ece7}
 .bt{display:flex;flex-wrap:wrap;gap:12px}
-.btn{font:inherit;font-weight:600;background:var(--co);color:var(--ink);border:2px solid var(--co);border-radius:10px;padding:10px 24px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn{font:inherit;font-weight:600;background:var(--co);color:var(--ink);border:2px solid var(--co);border-radius:10px;padding:10px 22px;cursor:pointer;text-decoration:none;display:inline-block}
 .btn.o{background:transparent;color:inherit;border-color:currentColor}
 .btn.d{background:transparent;color:var(--ink);border-color:var(--bd)}
+.btn.sm{padding:7px 16px;font-size:.9rem}
 .btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
 .sec{padding:52px 0 8px}
 h2{font-size:clamp(1.7rem,6vw,2.3rem);line-height:1.3;margin:0 0 22px;font-weight:800;color:var(--deep)}
@@ -32,6 +33,7 @@ h2{font-size:clamp(1.7rem,6vw,2.3rem);line-height:1.3;margin:0 0 22px;font-weigh
 .st h3 span{color:#0f8f7b;margin-inline-start:6px}
 .st p{margin:0;color:var(--mut)}
 .pn{background:var(--s);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:18px}
+.pn-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
 .pn h3{margin:0 0 2px;font-size:1.1rem;font-weight:800}
 .sub{margin:0 0 14px;color:var(--mut);font-size:.9rem}
 .ctl{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-bottom:12px}
@@ -41,6 +43,9 @@ input[type=range]{accent-color:var(--deep);width:150px}
 .fr{border:1px solid var(--bd);border-radius:10px;padding:8px}
 canvas{width:100%;height:340px;display:block}
 .hint{margin:10px 0 0;color:var(--mut);font-size:.85rem}
+.msg{margin:10px 0 0;font-size:.88rem;font-weight:600;color:var(--deep)}
+.msg:empty{display:none}
+.msg.err{color:#b91c1c}
 .band{display:grid;grid-template-columns:1.5fr 1fr 1fr;align-items:end}
 .band>div{padding:2px 14px;border-inline-start:1px solid var(--bd)}
 .band>div:first-child{border:0;padding-inline-start:0}
@@ -62,7 +67,7 @@ canvas{width:100%;height:340px;display:block}
 .bar.best i{background:var(--co)}
 .bar em{font-style:normal;min-width:48px;direction:ltr;text-align:right}
 .sc{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:540px}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:560px}
 th{font-weight:600;color:var(--mut);font-size:.85rem}
 th,td{padding:9px 8px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
 tr:last-child td{border-bottom:0}
@@ -70,18 +75,19 @@ tr:last-child td{border-bottom:0}
 .el{border-top:6px solid #2f9a87;padding:12px 0 22px}
 .el h3{margin:0;font-size:1.2rem;font-weight:800}
 .el p{margin:0;color:var(--mut)}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 footer{background:var(--deep2);color:#d7ece7;margin-top:52px;padding:44px 0 36px}
 footer .logo{color:var(--co)}
 footer h3{color:var(--co);font-size:1.3rem;margin:26px 0 8px;font-weight:800}
 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 28px;margin:0}
 dt{color:#9fc4bd}dd{margin:0}dd b{color:var(--co);font-weight:600}
-@media(max-width:480px){.band>div{padding-inline:10px}input[type=range]{width:120px}}
+@media(max-width:480px){.band>div{padding-inline:10px}input[type=range]{width:120px}.pill{padding:6px 14px;font-size:.85rem}.logo{font-size:1.25rem}}
 </style>
 </head>
 <body>
 <div class="ban">مشروع منصة إلكترونية، إعداد الطالبة: <b>جرو سعاد</b>، الفوج: <b>الرابع</b>، السنة الثانية، قسم علوم التسيير</div>
 <header><div class="w hd">
-<a class="logo" href="#top"><svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="#0c3b3a"/><circle cx="15" cy="16" r="5" fill="#ff6b57"/><circle cx="29" cy="15" r="4" fill="#7de0c4"/><circle cx="22" cy="29" r="6" fill="#f3f8f7"/></svg>كليانتيلا</a>
+<a class="logo" href="#top"><svg width="38" height="38" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="#0c3b3a"/><circle cx="15" cy="16" r="5" fill="#ff6b57"/><circle cx="29" cy="15" r="4" fill="#7de0c4"/><circle cx="22" cy="29" r="6" fill="#f3f8f7"/></svg>كليانتيلا</a>
 <a class="pill" href="#app">جرّب التطبيق</a>
 </div></header>
 
@@ -94,10 +100,10 @@ dt{color:#9fc4bd}dd{margin:0}dd b{color:var(--co);font-weight:600}
 <main class="w">
 <section class="sec" id="how">
 <h2>كيف تعمل المنصة</h2>
-<div class="st"><h3><span>١.</span>ندخل بيانات الزبائن</h3><p>الإنفاق السنوي وعدد مرات الشراء لكل زبون، من بيانات تجريبية أو من ملف CSV.</p></div>
-<div class="st"><h3><span>٢.</span>نوحّد المقاييس</h3><p>تُطبَّع القيم حتى لا يطغى الإنفاق على عدد مرات الشراء.</p></div>
-<div class="st"><h3><span>٣.</span>تجمّع الخوارزمية الزبائن</h3><p>يضع K-Means كل زبون في أقرب شريحة، ويعيد حساب مراكز الشرائح حتى تستقر.</p></div>
-<div class="st"><h3><span>٤.</span>نقيس الجودة ونقرأ الشرائح</h3><p>يحكم معامل Silhouette على وضوح التقسيم، ويقترح الجدول إجراء تسويقياً لكل شريحة.</p></div>
+<div class="st"><h3><span>١.</span> ندخل بيانات الزبائن</h3><p>الإنفاق السنوي وعدد مرات الشراء لكل زبون، من بيانات تجريبية أو من ملف <span class="ltr">CSV</span>.</p></div>
+<div class="st"><h3><span>٢.</span> نوحّد المقاييس</h3><p>تُطبَّع القيم حتى لا يطغى الإنفاق على عدد مرات الشراء.</p></div>
+<div class="st"><h3><span>٣.</span> تجمّع الخوارزمية الزبائن</h3><p>يضع <span class="ltr">K-Means</span> كل زبون في أقرب شريحة، ويعيد حساب مراكز الشرائح حتى تستقر.</p></div>
+<div class="st"><h3><span>٤.</span> نقيس الجودة ونقرأ الشرائح</h3><p>يحكم معامل <span class="ltr">Silhouette</span> على وضوح التقسيم، ويقترح الجدول إجراءً تسويقياً لكل شريحة.</p></div>
 </section>
 
 <section class="sec" id="app">
@@ -108,19 +114,20 @@ dt{color:#9fc4bd}dd{margin:0}dd b{color:var(--co);font-weight:600}
 <div class="ctl">
 <label class="k">عدد الشرائح <input type="range" id="k" min="2" max="8" value="4"><b id="ko">4</b></label>
 <button class="btn" id="g">بيانات جديدة</button>
-<label class="btn d">رفع ملف CSV<input type="file" id="f" accept=".csv,.txt" hidden></label>
+<label class="btn d">رفع ملف <span class="ltr">CSV</span><input type="file" id="f" accept=".csv,.txt" hidden></label>
 </div>
 <div class="fr"><canvas id="cv" role="img" aria-label="مخطط انتشار الزبائن ملونا بحسب الشريحة"></canvas></div>
-<p class="hint">ملف CSV بعمودين: الإنفاق السنوي ثم عدد مرات الشراء، مع أو بدون سطر عناوين.</p>
+<p class="hint">ملف <span class="ltr">CSV</span> بعمودين: الإنفاق السنوي ثم عدد مرات الشراء، مع أو بدون سطر عناوين.</p>
+<p class="msg" id="cmsg"></p>
 </div>
 
 <div class="pn">
 <h3>جودة التقسيم</h3>
-<p class="sub">معامل Silhouette بين −1 و1، وكلما اقترب من 1 كانت الشرائح أوضح.</p>
+<p class="sub">معامل <span class="ltr">Silhouette</span> بين <span class="ltr">-1</span> و <span class="ltr">+1</span>، وكلما اقترب من <span class="ltr">1</span> كانت الشرائح أوضح.</p>
 <div class="band">
 <div class="big"><b id="m1">–</b><span>Silhouette</span></div>
 <div><b id="m2">–</b><span>التباين الداخلي</span></div>
-<div><b id="m3">–</b><span>k الأمثل</span></div>
+<div><b id="m3">–</b><span><span class="ltr">k</span> الأمثل</span></div>
 </div>
 <div class="g"><div class="gw"><div class="gt"><i></i><i></i><i></i></div><div class="mk" id="mk"></div></div>
 <div class="gl"><span>ضعيفة</span><span>مقبولة</span><span>قوية</span></div></div>
@@ -128,24 +135,29 @@ dt{color:#9fc4bd}dd{margin:0}dd b{color:var(--co);font-weight:600}
 </div>
 
 <div class="pn">
-<h3>اختيار k الأمثل</h3>
-<p class="sub">قيمة Silhouette لكل عدد من الشرائح، والأعلى هو الأفضل.</p>
+<h3>اختيار <span class="ltr">k</span> الأمثل</h3>
+<p class="sub">قيمة <span class="ltr">Silhouette</span> لكل عدد من الشرائح، والأعلى هو الأفضل.</p>
 <div id="bars"></div>
 </div>
 
 <div class="pn">
+<div class="pn-hd">
+<div>
 <h3>خصائص الشرائح</h3>
-<p class="sub">متوسط الإنفاق بالألف دج، ومتوسط مرات الشراء في السنة.</p>
-<div class="sc"><table id="t"></table></div>
+<p class="sub" style="margin-bottom:0">متوسط الإنفاق بالألف دج، ومتوسط مرات الشراء في السنة.</p>
+</div>
+<button class="btn d sm" id="exp">تصدير النتائج <span class="ltr">CSV</span></button>
+</div>
+<div class="sc" style="margin-top:12px"><table id="t"></table></div>
 </div>
 </section>
 
 <section class="sec">
 <h2>عناصر المشروع</h2>
-<div class="el"><h3>الإشكالية</h3><p>إلى أي مدى تسمح خوارزمية K-Means بتقسيم زبائن المؤسسة إلى شرائح متجانسة قابلة للاستهداف التسويقي؟</p></div>
+<div class="el"><h3>الإشكالية</h3><p>إلى أي مدى تسمح خوارزمية <span class="ltr">K-Means</span> بتقسيم زبائن المؤسسة إلى شرائح متجانسة قابلة للاستهداف التسويقي؟</p></div>
 <div class="el"><h3>المدخلات</h3><p>الإنفاق السنوي وعدد مرات الشراء لكل زبون.</p></div>
-<div class="el"><h3>الخوارزمية</h3><p>K-Means مع اختيار المراكز الأولى بطريقة K-Means++.</p></div>
-<div class="el"><h3>مؤشر القياس</h3><p>معامل Silhouette، ويُقارَن بين القيم المختلفة لـ k لاختيار الأفضل.</p></div>
+<div class="el"><h3>الخوارزمية</h3><p><span class="ltr">K-Means</span> مع اختيار المراكز الأولى بطريقة <span class="ltr">K-Means++</span>.</p></div>
+<div class="el"><h3>مؤشر القياس</h3><p>معامل <span class="ltr">Silhouette</span>، ويُقارَن بين القيم المختلفة لـ <span class="ltr">k</span> لاختيار الأفضل.</p></div>
 </section>
 </main>
 
@@ -167,9 +179,10 @@ const COL=['#0b6e63','#d97706','#7c3aed','#dc2626','#2563eb','#65a30d','#db2777'
 const NAMES=[['شريحة VIP','مكافآت حصرية وخدمة مخصصة'],['زبائن أوفياء','برنامج نقاط وعروض الترقية'],['زبائن متوسطون','عروض لرفع قيمة السلة'],['زبائن عرضيون','حملات لزيادة تكرار الشراء'],['زبائن ضعفاء النشاط','عروض تنشيط محدودة التكلفة'],['زبائن شبه خاملين','رسائل استرجاع منخفضة الكلفة'],['زبائن خاملون','عرض استرجاع واحد ثم إيقاف'],['زبائن جدد','ترحيب ومتابعة أول شراء']];
 function rnd(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const gauss=r=>Math.sqrt(-2*Math.log(1-r()))*Math.cos(2*Math.PI*r());
-let data=[],Z=[],SC={};
+let data=[],Z=[],SC={},lastRows=[];
 function gen(seed){const r=rnd(seed),C=[[20,4,6,1.5,60],[55,10,10,2.5,55],[120,22,20,4,30],[45,28,9,4,45]];data=[];
-C.forEach(c=>{for(let i=0;i<c[4];i++)data.push([Math.max(2,c[0]+gauss(r)*c[2]),Math.max(1,Math.round(c[1]+gauss(r)*c[3]))])})}
+C.forEach(c=>{for(let i=0;i<c[4];i++)data.push([Math.max(2,c[0]+gauss(r)*c[2]),Math.max(1,Math.round(c[1]+gauss(r)*c[3]))])});
+$('cmsg').textContent='';$('cmsg').className='msg'}
 function norm(X){const m=[0,1].map(j=>X.reduce((a,x)=>a+x[j],0)/X.length),s=[0,1].map(j=>Math.sqrt(X.reduce((a,x)=>a+(x[j]-m[j])**2,0)/X.length)||1);return X.map(x=>[(x[0]-m[0])/s[0],(x[1]-m[1])/s[1]])}
 const d2=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2;
 function km(Z,k,seed){const r=rnd(seed);let C=[Z[Math.floor(r()*Z.length)]];
@@ -194,12 +207,13 @@ $('k').value=bk;run()}
 function run(){const k=+$('k').value;$('ko').textContent=k;
 const m=best(k),s=sil(m.L,k);
 $('m1').textContent=s.toFixed(3);$('mk').style.left=Math.min(100,Math.max(0,s*100))+'%';$('m2').textContent=m.I.toFixed(1);
-$('note').textContent=s>0.5?'جودة التقسيم قوية: الشرائح متباعدة ومتماسكة.':s>0.25?'جودة التقسيم مقبولة: توجد بعض التداخلات بين الشرائح.':'جودة التقسيم ضعيفة: جرب عددا آخر من الشرائح.';
+$('note').textContent=s>0.5?'جودة التقسيم قوية: الشرائح متباعدة ومتماسكة.':s>0.25?'جودة التقسيم مقبولة: توجد بعض التداخلات بين الشرائح.':'جودة التقسيم ضعيفة: جرب عدداً آخر من الشرائح.';
 const G=[];for(let j=0;j<k;j++){const idx=[];m.L.forEach((l,i)=>l===j&&idx.push(i));
 const n=idx.length||1,sp=idx.reduce((a,i)=>a+data[i][0],0),fr=idx.reduce((a,i)=>a+data[i][1],0);
 G.push({j,n:idx.length,sp:sp/n,fr:fr/n,tot:sp})}
 const all=G.reduce((a,g)=>a+g.tot,0)||1;
 const rk=[...G].sort((a,b)=>b.sp*b.fr-a.sp*a.fr);rk.forEach((g,i)=>g.nm=NAMES[Math.min(i,7)]);
+lastRows=rk.map(g=>[g.nm[0],g.n,g.sp.toFixed(1),g.fr.toFixed(1),(g.tot/all*100).toFixed(1)+'%',g.nm[1]]);
 $('t').innerHTML='<tr><th>الشريحة</th><th>العدد</th><th>متوسط الإنفاق</th><th>متوسط التكرار</th><th>حصة الإيرادات</th><th>إجراء مقترح</th></tr>'+
 rk.map(g=>`<tr><td><span class="dot" style="background:${COL[g.j]}"></span>${g.nm[0]}</td><td>${g.n}</td><td>${g.sp.toFixed(1)}</td><td>${g.fr.toFixed(1)}</td><td>${(g.tot/all*100).toFixed(1)}%</td><td>${g.nm[1]}</td></tr>`).join('');
 draw(m.L,G)}
@@ -215,9 +229,13 @@ x.fillStyle=fg;x.textAlign='center';x.font='12px sans-serif';x.fillText('الإ�
 data.forEach((d,i)=>{x.fillStyle=COL[L[i]];x.globalAlpha=.8;x.beginPath();x.arc(X(d[0]),Y(d[1]),4.2,0,7);x.fill()});
 x.globalAlpha=1;G.forEach(g=>{if(!g.n)return;x.fillStyle=COL[g.j];x.strokeStyle='#fff';x.lineWidth=2.5;x.beginPath();x.arc(X(g.sp),Y(g.fr),9,0,7);x.fill();x.stroke()})}
 function csv(t){const rows=t.split(/\r?\n/).map(l=>l.split(/[,;\t]/).map(v=>parseFloat(v.replace(',','.')))).filter(r=>r.length>=2&&isFinite(r[0])&&isFinite(r[1]));
-if(rows.length<10){$('note').textContent='الملف يحتاج إلى 10 صفوف رقمية على الأقل في عمودين.';return}
-data=rows.map(r=>[r[0],r[1]]);prep()}
-$('k').oninput=run;$('g').onclick=()=>{gen(Date.now()%100000);prep()};
+if(rows.length<10){$('cmsg').textContent='الملف يحتاج إلى 10 صفوف رقمية على الأقل في عمودين.';$('cmsg').className='msg err';return}
+data=rows.map(r=>[r[0],r[1]]);$('cmsg').textContent=`تم قراءة ${data.length} زبون بنجاح من الملف.`;$('cmsg').className='msg';prep()}
+function expCsv(){const head=['الشريحة','العدد','متوسط الإنفاق','متوسط التكرار','حصة الإيرادات','إجراء مقترح'];
+const lines=[head,...lastRows].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+const blob=new Blob(['\uFEFF'+lines],{type:'text/csv;charset=utf-8;'});const a=document.createElement('a');
+a.href=URL.createObjectURL(blob);a.download='clientela-segments.csv';a.click();URL.revokeObjectURL(a.href)}
+$('k').oninput=run;$('g').onclick=()=>{gen(Date.now()%100000);prep()};$('exp').onclick=expCsv;
 $('f').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(csv)};
 addEventListener('resize',run);
 gen(42);prep();
