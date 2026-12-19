@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تقسيم الزبائن بخوارزمية K-Means</title>
+<meta name="claude:search" content="أداة تفاعلية تقسم زبائن مؤسسة إلى شرائح بخوارزمية K-Means بحسب الإنفاق السنوي وتكرار الشراء. تعرض مخطط التجمعات ومعامل Silhouette واختيار k الأمثل وجدول الشرائح، ويمكن رفع ملف CSV. مشروع ذكاء اصطناعي في علوم التسيير.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f5f0;--fg:#1b1f1d;--mut:#66706b;--card:#fff;--bd:#dedcd2;--ac:#0b6e63;--ac2:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141816;--fg:#e8ece9;--mut:#9aa6a0;--card:#1c221f;--bd:#2d3632;--ac:#3fbfae;--ac2:#06231f}}
+:root[data-theme="dark"]{--bg:#141816;--fg:#e8ece9;--mut:#9aa6a0;--card:#1c221f;--bd:#2d3632;--ac:#3fbfae;--ac2:#06231f}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 "Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.6rem;line-height:1.3;margin:8px 0 2px}
+.s{color:var(--mut);margin:0 0 16px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px 16px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+button,.b{background:var(--ac);color:var(--ac2);border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}
+.b.o,button.o{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+button:focus-visible,.b:focus-within,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+input[type=range]{accent-color:var(--ac);vertical-align:middle}
+canvas{width:100%;height:300px;display:block}
+.m{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.m div{border:1px solid var(--bd);border-radius:8px;padding:8px 4px}
+.m b{display:block;font-size:1.35rem}.m span{color:var(--mut);font-size:.85rem}
+#note{margin:10px 0 0;color:var(--mut);font-size:.92rem}
+.bar{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:.9rem}
+.bar i{display:block;height:14px;background:var(--bd);border-radius:3px}
+.bar.best i{background:var(--ac)}.bar em{font-style:normal;min-width:44px;text-align:left;direction:ltr}
+.sc{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:520px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-left:6px}
+small{color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<h1>تقسيم الزبائن بخوارزمية K-Means</h1>
+<p class="s">مشروع تطبيقي في الذكاء الاصطناعي لعلوم التسيير</p>
+
+<section class="c"><b>الإشكالية:</b> إلى أي مدى تسمح خوارزمية K-Means بتقسيم زبائن المؤسسة إلى شرائح متجانسة قابلة للاستهداف التسويقي؟<br>
+<b>مؤشر القياس:</b> معامل Silhouette، وتتراوح قيمته بين −1 و1.</section>
+
+<section class="c">
+<div class="row">
+<label>عدد الشرائح k: <input type="range" id="k" min="2" max="8" value="4"> <b id="ko">4</b></label>
+<button id="g">بيانات جديدة</button>
+<label class="b o">رفع ملف CSV<input type="file" id="f" accept=".csv,.txt" hidden></label>
+</div>
+<canvas id="cv" role="img" aria-label="مخطط انتشار الزبائن ملونا بحسب الشريحة"></canvas>
+<small>المحور الأفقي: الإنفاق السنوي (ألف دج). المحور العمودي: عدد مرات الشراء في السنة. الدوائر المحاطة هي مراكز الشرائح.</small>
+<p id="note"></p>
+</section>
+
+<section class="c m">
+<div><b id="m1">–</b><span>Silhouette</span></div>
+<div><b id="m2">–</b><span>التباين الداخلي (Inertia)</span></div>
+<div><b id="m3">–</b><span>k الأمثل</span></div>
+</section>
+
+<section class="c"><b>اختيار k الأمثل</b><br><small>قيمة Silhouette لكل عدد من الشرائح، والأعلى هو الأفضل.</small><div id="bars"></div></section>
+
+<section class="c"><b>خصائص الشرائح</b><div class="sc"><table id="t"></table></div>
+<small>لرفع بياناتك: ملف CSV بعمودين، الإنفاق السنوي ثم عدد مرات الشراء، مع أو بدون سطر عناوين.</small></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const COL=['#0b6e63','#d97706','#7c3aed','#dc2626','#2563eb','#65a30d','#db2777','#0891b2'];
+const NAMES=[['شريحة VIP','مكافآت حصرية وخدمة مخصصة'],['زبائن أوفياء','برنامج نقاط وعروض الترقية'],['زبائن متوسطون','عروض لرفع قيمة السلة'],['زبائن عرضيون','حملات لزيادة تكرار الشراء'],['زبائن ضعفاء النشاط','عروض تنشيط محدودة التكلفة'],['زبائن شبه خاملين','رسائل استرجاع منخفضة الكلفة'],['زبائن خاملون','عرض استرجاع واحد ثم إيقاف'],['زبائن جدد','ترحيب ومتابعة أول شراء']];
+function rnd(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const gauss=r=>Math.sqrt(-2*Math.log(1-r()))*Math.cos(2*Math.PI*r());
+let data=[],Z=[],SC={};
+function gen(seed){const r=rnd(seed),C=[[20,4,6,1.5,60],[55,10,10,2.5,55],[120,22,20,4,30],[45,28,9,4,45]];data=[];
+C.forEach(c=>{for(let i=0;i<c[4];i++)data.push([Math.max(2,c[0]+gauss(r)*c[2]),Math.max(1,Math.round(c[1]+gauss(r)*c[3]))])})}
+function norm(X){const m=[0,1].map(j=>X.reduce((a,x)=>a+x[j],0)/X.length),s=[0,1].map(j=>Math.sqrt(X.reduce((a,x)=>a+(x[j]-m[j])**2,0)/X.length)||1);return X.map(x=>[(x[0]-m[0])/s[0],(x[1]-m[1])/s[1]])}
+const d2=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2;
+function km(Z,k,seed){const r=rnd(seed);let C=[Z[Math.floor(r()*Z.length)]];
+while(C.length<k){const D=Z.map(z=>Math.min(...C.map(c=>d2(z,c))));let t=D.reduce((a,b)=>a+b,0)*r(),i=0;for(;i<D.length-1&&(t-=D[i])>0;i++);C.push(Z[i])}
+const L=new Array(Z.length).fill(-1);
+for(let it=0;it<100;it++){let ch=false;
+Z.forEach((z,i)=>{let b=0,bd=1e9;C.forEach((c,j)=>{const d=d2(z,c);if(d<bd){bd=d;b=j}});if(L[i]!==b){L[i]=b;ch=true}});
+C=C.map((c,j)=>{const m=Z.filter((_,i)=>L[i]===j);return m.length?[m.reduce((a,x)=>a+x[0],0)/m.length,m.reduce((a,x)=>a+x[1],0)/m.length]:c});
+if(!ch)break}
+return{L,C,I:Z.reduce((a,z,i)=>a+d2(z,C[L[i]]),0)}}
+function best(k){let b;for(let s=1;s<=6;s++){const m=km(Z,k,s);if(!b||m.I<b.I)b=m}return b}
+function sil(L,k){let tot=0;Z.forEach((z,i)=>{const sum=new Array(k).fill(0),cnt=new Array(k).fill(0);
+Z.forEach((y,j)=>{if(i!==j){sum[L[j]]+=Math.sqrt(d2(z,y));cnt[L[j]]++}});
+const a=cnt[L[i]]?sum[L[i]]/cnt[L[i]]:0;let b=1e9;
+for(let c=0;c<k;c++)if(c!==L[i]&&cnt[c])b=Math.min(b,sum[c]/cnt[c]);
+tot+=cnt[L[i]]?(b-a)/Math.max(a,b):0});return tot/Z.length}
+function prep(){Z=norm(data);SC={};for(let k=2;k<=8;k++)SC[k]=sil(best(k).L,k);
+const ks=Object.keys(SC),bk=+ks.reduce((a,b)=>SC[b]>SC[a]?b:a);
+$('m3').textContent=bk;
+$('bars').innerHTML=ks.map(k=>`<div class="bar${+k===bk?' best':''}"><span>k=${k}</span><i style="width:${Math.max(2,SC[k]*100)}%"></i><em>${SC[k].toFixed(3)}</em></div>`).join('');
+$('k').value=bk;run()}
+function run(){const k=+$('k').value;$('ko').textContent=k;
+const m=best(k),s=sil(m.L,k);
+$('m1').textContent=s.toFixed(3);$('m2').textContent=m.I.toFixed(1);
+$('note').textContent=s>0.5?'جودة التقسيم قوية: الشرائح متباعدة ومتماسكة.':s>0.25?'جودة التقسيم مقبولة: توجد بعض التداخلات بين الشرائح.':'جودة التقسيم ضعيفة: جرب عددا آخر من الشرائح.';
+const G=[];for(let j=0;j<k;j++){const idx=[];m.L.forEach((l,i)=>l===j&&idx.push(i));
+const n=idx.length||1,sp=idx.reduce((a,i)=>a+data[i][0],0),fr=idx.reduce((a,i)=>a+data[i][1],0);
+G.push({j,n:idx.length,sp:sp/n,fr:fr/n,tot:sp})}
+const all=G.reduce((a,g)=>a+g.tot,0)||1;
+const rk=[...G].sort((a,b)=>b.sp*b.fr-a.sp*a.fr);rk.forEach((g,i)=>g.nm=NAMES[Math.min(i,7)]);
+$('t').innerHTML='<tr><th>الشريحة</th><th>العدد</th><th>متوسط الإنفاق</th><th>متوسط التكرار</th><th>حصة الإيرادات</th><th>إجراء مقترح</th></tr>'+
+rk.map(g=>`<tr><td><span class="dot" style="background:${COL[g.j]}"></span>${g.nm[0]}</td><td>${g.n}</td><td>${g.sp.toFixed(1)}</td><td>${g.fr.toFixed(1)}</td><td>${(g.tot/all*100).toFixed(1)}%</td><td>${g.nm[1]}</td></tr>`).join('');
+draw(m.L,G)}
+function draw(L,G){const cv=$('cv'),dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=300;cv.width=W*dpr;cv.height=H*dpr;
+const x=cv.getContext('2d');x.scale(dpr,dpr);const cs=getComputedStyle(document.documentElement),fg=cs.getPropertyValue('--mut'),bd=cs.getPropertyValue('--bd');
+const P=34,xs=data.map(d=>d[0]),ys=data.map(d=>d[1]),x0=0,x1=Math.max(...xs)*1.05,y0=0,y1=Math.max(...ys)*1.08;
+const X=v=>P+(v-x0)/(x1-x0)*(W-P-8),Y=v=>H-P+4-(v-y0)/(y1-y0)*(H-P-8);
+x.strokeStyle=bd;x.fillStyle=fg;x.font='11px sans-serif';x.lineWidth=1;
+for(let i=0;i<=4;i++){const vx=x0+(x1-x0)*i/4,vy=y0+(y1-y0)*i/4;
+x.beginPath();x.moveTo(X(vx),Y(y0));x.lineTo(X(vx),Y(y1));x.moveTo(X(x0),Y(vy));x.lineTo(X(x1),Y(vy));x.stroke();
+x.textAlign='center';x.fillText(Math.round(vx),X(vx),H-14);x.textAlign='right';x.fillText(Math.round(vy),P-6,Y(vy)+4)}
+data.forEach((d,i)=>{x.fillStyle=COL[L[i]];x.globalAlpha=.75;x.beginPath();x.arc(X(d[0]),Y(d[1]),3.6,0,7);x.fill()});
+x.globalAlpha=1;G.forEach(g=>{if(!g.n)return;x.fillStyle=COL[g.j];x.strokeStyle='#fff';x.lineWidth=2.5;x.beginPath();x.arc(X(g.sp),Y(g.fr),9,0,7);x.fill();x.stroke()})}
+function csv(t){const rows=t.split(/\r?\n/).map(l=>l.split(/[,;\t]/).map(v=>parseFloat(v.replace(',','.')))).filter(r=>r.length>=2&&isFinite(r[0])&&isFinite(r[1]));
+if(rows.length<10){$('note').textContent='الملف يحتاج إلى 10 صفوف رقمية على الأقل في عمودين.';return}
+data=rows.map(r=>[r[0],r[1]]);prep()}
+$('k').oninput=run;$('g').onclick=()=>{gen(Date.now()%100000);prep()};
+$('f').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(csv)};
+addEventListener('resize',run);
+gen(42);prep();
+</script>
+</body>
+</html>
